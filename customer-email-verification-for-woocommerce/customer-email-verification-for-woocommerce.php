@@ -4,13 +4,15 @@
  * Plugin Name: Customer Email Verification for WooCommerce – OTP Verification, Block Fake Signups
  * Plugin URI: https://www.zorem.com/product/customer-email-verification/
  * Description: The Customer verification helps WooCommerce store owners to reduce registration spam by requiring customers to verify their email address when they register an account on your store, before they can access their account area.
- * Version: 2.8.6
+ * Version: 2.8.7
  * Author: zorem
  * Author URI: https://www.zorem.com 
  * License: GPL-2.0+
  * License URI: 
  * Text Domain: customer-email-verification-for-woocommerce
  * Domain Path: /lang/
+ * Requires at least: 5.3
+ * Requires PHP: 7.2
  * WC tested up to: 11.3.0
  * Requires Plugins: woocommerce
 */
@@ -26,7 +28,7 @@ class Zorem_Woo_Customer_Email_Verification {
 	 *
 	 * @var string
 	 */
-	public $version = '2.8.6';
+	public $version = '2.8.7';
 	public $plugin_file;
 	public $plugin_path;
 	public $my_account;

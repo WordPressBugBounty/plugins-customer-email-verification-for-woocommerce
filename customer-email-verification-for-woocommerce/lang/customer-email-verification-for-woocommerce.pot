@@ -2102,3 +2102,16 @@ msgstr ""
 #: customer-email-verification-for-woocommerce.php
 msgid "zorem"
 msgstr ""
+
+#: includes/class-wc-customer-email-verification-email.php:284
+msgid "This verification link is invalid. Please log in to request a new verification email."
+msgstr ""
+
+#: includes/class-wc-customer-email-verification-signup.php:134
+#: includes/class-wc-customer-email-verification-signup.php:352
+msgid "We could not send the verification email. Please try again or contact us."
+msgstr ""
+
+#: includes/class-wc-customer-email-verification-signup.php:135
+msgid "We sent you a verification code, but the code entry form could not be opened. Please reload the page and try again."
+msgstr ""

@@ -152,12 +152,20 @@ jQuery(document).ready(function($) {
                             $form.find('button[name="register"]').trigger('click');
                         } else if (data.email) {
                             stopProcessing($button);
+                            var $popup = $('#otp-popup');
+                            if (!$popup.length) {
+                                // The email went out but the code-entry popup is not on the page.
+                                displayError(cev_ajax.cev_popup_missing);
+                                return;
+                            }
                             fillCustomerEmail($form.find('input[name="email"]').val());
-                            $('#otp-popup').show();
+                            $popup.show();
                         } else if (data.validation == false) {
                             displayError(data.message);
                             stopProcessing($button);
                         } else {
+                            // Any other failure (e.g. the email could not be sent): never reset silently.
+                            displayError(data.message || cev_ajax.cev_send_failed);
                             stopProcessing($button);
                         }
                     },
