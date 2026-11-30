@@ -3,7 +3,7 @@ Contributors: zorem,gaurav1092,eranzorem,yashpatel1007
 Tags: email verification, customer verification, otp verification, fake accounts, signup verification
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 2.8.7
+Stable tag: 2.8.8
 Requires PHP: 7.2
 WC requires at least: 5.0
 WC tested up to: 11.3.0
@@ -253,8 +253,12 @@ Security release. Verification links now use a random code, codes are compared i
 
 == Changelog ==
 
+= 2.8.8 =
+* Enhancement – Added a dismissible admin notice asking store owners to leave a review on WordPress.org. It appears 7 days after install, once the first customer has verified their email, and offers "Maybe later" (hides for 30 days) and "I already did" (hides for good).
+* Enhancement – Removed the old promotional admin notices (CEV PRO upgrade, AI Agent OS, Estimated Delivery Date PRO and Zorem AI Agent Connector). The Black Friday notice stays and hides on its own after December 1, 2026.
+
 = 2.8.7 =
-* Security – Blocked bots from triggering verification emails with no recipient through an old resend URL. Invalid requests now show a notice and send nothing.
+* Security – Fixed a vulnerability reported through Wordfence: the "resend verification email" link identified the user only by a base64-encoded user ID, so anyone could change it and trigger verification emails for any account without logging in. The link now uses a signed token, and invalid or tampered requests show a notice and send nothing.
 * Fix – A verification email is never built or sent without a valid recipient address.
 * Fix – The signup verification popup is now printed in the page footer, so it opens on themes whose My Account template skips the woocommerce_before_customer_login_form hook or places it inside a hidden tab.
 * Fix – Clicking Register now shows a clear error when the verification email cannot be sent or the popup cannot be opened, instead of silently resetting the button.
